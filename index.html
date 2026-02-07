@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Nini</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #ffe6ee, #fff);
+  text-align: center;
+  padding: 30px;
+  overflow-x: hidden;
+}
+
+h1 {
+  color: #c2185b;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+}
+
+.roses {
+  font-size: 50px;
+  margin-top: 30px;
+}
+
+.rose {
+  cursor: pointer;
+  margin: 10px;
+  display: inline-block;
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">If you clicked this… 💌</h1>
+<p id="text">Let me tell you something 🌹  
+<br>Click on a rose</p>
+
+<div class="roses">
+  <span class="rose" onclick="nextPhase()">🌹</span>
+  <span class="rose" onclick="nextPhase()">🌹</span>
+  <span class="rose" onclick="nextPhase()">🌹</span>
+  <span class="rose" onclick="nextPhase()">🌹</span>
+</div>
+
+<button id="nextBtn" class="hidden" onclick="nextPhase()">Next ➝</button>
+
+<script>
+let phase = 0;
+
+function nextPhase() {
+  phase++;
+
+  if (phase === 1) {
+    document.getElementById("text").innerText =
+      "You are my baby booby 😌";
+    showNext();
+  }
+  else if (phase === 2) {
+    document.getElementById("text").innerText =
+      "You are my favourite baby booby ❤️";
+  }
+  else if (phase === 3) {
+    document.getElementById("text").innerText =
+      "अब मुझे भूख लग रही है 🤭";
+  }
+  else if (phase === 4) {
+    document.getElementById("text").innerText =
+      "Ab bahut ho gaya, ab so jaate hain 😴";
+  }
+  else if (phase === 5) {
+    finalPage();
+  }
+}
+
+function showNext() {
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function finalPage() {
+  document.body.innerHTML = `
+    <h1>🌹 Happy Rose Day Nini 🌹</h1>
+    <p>You are special… always 💖</p>
+    <button onclick="alert('🤗 Tight Hug for You!')">Hug Me 🤗</button>
+  `;
+  startHearts();
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+}
+</script>
+
+</body>
+</html>
